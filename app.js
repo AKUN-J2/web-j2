@@ -276,8 +276,7 @@ const pageBySection = {
     'all-students': 'siswa.html',
     'wali-kelas': 'wali-kelas.html',
     structure: 'struktur.html',
-    gallery: 'galeri.html',
-    comments: 'komentar.html'
+    gallery: 'galeri.html'
 };
 
 function navigateToSection(sectionId) {
@@ -715,68 +714,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 loadGallery('');
             });
         }
-    }
-
-    // ===== COMMENTS TO ADMIN FEATURE =====
-    const commentsForm = document.getElementById('commentsForm');
-    const commentsDisplay = document.getElementById('commentsDisplay');
-    const adminEmail = 'kuna26010@gmail.com';
-    let commentsHistory = [];
-
-    function renderComments() {
-        if (!commentsDisplay) return;
-        if (commentsHistory.length === 0) {
-            commentsDisplay.innerHTML = `
-                <div class="no-comments-msg">
-                    <i class="fas fa-inbox"></i>
-                    <p>Belum ada komentar</p>
-                </div>
-            `;
-            return;
-        }
-
-        commentsDisplay.innerHTML = '';
-        commentsHistory.forEach(comment => {
-            const commentEl = document.createElement('div');
-            commentEl.className = 'comment-item';
-            commentEl.innerHTML = `
-                <div class="comment-text">${escapeHtml(comment.text)}</div>
-                <div class="comment-time">${comment.time}</div>
-            `;
-            commentsDisplay.appendChild(commentEl);
-        });
-    }
-
-    function escapeHtml(text) {
-        const map = {
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#039;'
-        };
-        return text.replace(/[&<>"']/g, match => map[match]);
-    }
-
-    renderComments();
-    if (commentsForm) {
-        commentsForm.addEventListener('submit', event => {
-            event.preventDefault();
-            const commentMessage = document.getElementById('commentMessage').value.trim();
-            if (!commentMessage) {
-                alert('Tulis pesan terlebih dahulu!');
-                return;
-            }
-
-            const now = new Date();
-            const timeString = now.toLocaleDateString('id-ID') + ' ' + now.toLocaleTimeString('id-ID');
-            commentsHistory.push({ text: commentMessage, time: timeString });
-            renderComments();
-
-            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(adminEmail)}&su=${encodeURIComponent('Komentar untuk Admin')}&body=${encodeURIComponent(commentMessage)}`;
-            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-            commentsForm.reset();
-        });
     }
 
 });
