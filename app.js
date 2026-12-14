@@ -155,7 +155,6 @@ const pageBySection = {
     home: 'index.html',
     'all-students': 'siswa.html',
     'wali-kelas': 'wali-kelas.html',
-    structure: 'struktur.html',
     gallery: 'galeri.html'
 };
 
