@@ -25,7 +25,7 @@
         <section class="section active" id="gallery">
             <div class="galeri-container">
                 <a class="back-to-home-btn" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali ke Beranda</a>
-                <div class="gallery-filter" id="galleryFilter">
+                <div class="gallery-filter" id="galleryFilter" data-scroll-reveal>
                     <div class="gallery-filter-heading">
                         <h1 class="galeri-title"><i class="fas fa-images" aria-hidden="true"></i> Galeri Memori TKJ 2</h1>
                         <button class="gallery-filter-toggle" id="galleryFilterToggle" type="button" aria-label="Buka filter kategori" title="Buka filter kategori" aria-expanded="false" aria-controls="galleryFilterPanel"><i class="fas fa-filter" aria-hidden="true"></i></button>
@@ -42,7 +42,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="gallery-search-row"><label for="gallerySearch" class="visually-hidden">Cari foto</label><input type="search" id="gallerySearch" placeholder="Cari nomor foto..." aria-label="Cari foto berdasarkan nomor"><button id="clearSearchBtn" aria-label="Bersihkan pencarian">Bersihkan</button></div>
+                <div class="gallery-search-row" data-scroll-reveal><label for="gallerySearch" class="visually-hidden">Cari foto</label><input type="search" id="gallerySearch" placeholder="Cari nomor foto..." aria-label="Cari foto berdasarkan nomor"><button id="clearSearchBtn" aria-label="Bersihkan pencarian">Bersihkan</button></div>
                 <div class="galeri-grid" id="galeriGrid"></div>
             </div>
             <div id="imageModal" class="modal" role="dialog" aria-label="Tampilan galeri besar" aria-hidden="true">

@@ -2835,7 +2835,48 @@ html[data-theme="ocean"] .comments-display {
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.75;
-    margin: 0;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#home .memory-intro-copy-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+#home .memory-intro-copy-letter {
+    display: inline-block;
+    animation: memory-intro-letter-wave 460ms cubic-bezier(0.22, 0.68, 0.32, 1) both;
+    animation-delay: var(--letter-delay, 0ms);
+}
+
+@keyframes memory-intro-letter-wave {
+    from {
+        opacity: 0;
+        transform: translateY(0.55em);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-0.08em);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#home .memory-intro-copy-accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 #home .memory-feature {
@@ -2949,30 +2990,28 @@ html[data-theme="ocean"] .comments-display {
 }
 
 #home .quick-actions {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
     margin: 0 0 48px;
-    overflow: hidden;
-    background: var(--memory-line);
-    border: 1px solid var(--memory-line);
-    border-radius: 12px;
+    overflow: visible;
 }
 
 #home .action-card {
     min-width: 0;
-    padding: 18px 16px;
+    padding: 20px 18px;
     text-align: left;
-    background: var(--bg-primary);
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    transition: background-color 0.2s ease;
+    background: var(--bg-secondary);
+    border: 1px solid var(--memory-line);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(32, 40, 36, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 #home .action-card:hover {
     transform: none;
     background: color-mix(in srgb, var(--primary-color) 7%, var(--bg-primary));
-    box-shadow: none;
+    border-color: color-mix(in srgb, var(--primary-color) 35%, var(--memory-line));
+    box-shadow: 0 8px 20px rgba(32, 40, 36, 0.1);
 }
 
 #home .action-card i {
@@ -2998,11 +3037,14 @@ html[data-theme="ocean"] .comments-display {
 }
 
 #home .memory-social {
+    max-width: 850px;
+    margin: 0 auto;
     padding: 0 0 30px;
+    text-align: center;
 }
 
 #home .social-links {
-    justify-content: flex-start;
+    justify-content: center;
     gap: 10px;
     padding: 0;
     margin: 0;
@@ -3013,11 +3055,12 @@ html[data-theme="ocean"] .comments-display {
 
 #home .social-btn {
     min-width: 0;
+    width: auto;
     padding: 9px 14px;
     color: var(--memory-ink);
     background: transparent;
     border: 1px solid var(--memory-line);
-    border-radius: 3px;
+    border-radius: 8px;
     box-shadow: none;
     font-size: 0.85rem;
     text-transform: none;
@@ -4147,6 +4190,38 @@ a:active {
 }
 
 @media (max-width: 480px) {
+    #home .quick-actions {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    #home .action-card {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 10px;
+        row-gap: 2px;
+        padding: 14px;
+    }
+
+    #home .action-card i {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        margin: 0;
+    }
+
+    #home .action-card h3 {
+        grid-column: 2;
+        grid-row: 1;
+        margin-bottom: 0;
+    }
+
+    #home .action-card p {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
     #gallery .galeri-grid {
         gap: 9px;
     }
@@ -4706,7 +4781,7 @@ html[data-color-mode="dark"] .memory-facts .info-item,
 html[data-color-mode="dark"] .action-card,
 html[data-color-mode="dark"] .action-card:hover {
     color: var(--text-primary);
-    background: transparent;
+    background: var(--bg-secondary);
     border-color: var(--memory-line);
 }
 
@@ -4907,6 +4982,42 @@ html.color-mode-transitioning :where(h1, h2, h3, p, a, span, label) {
 .student-container,
 .galeri-item {
     overflow: hidden;
+}
+
+.wali-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.wali-card-header {
+    display: flex;
+    min-height: 194px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.wali-photo {
+    width: 85%;
+    max-width: 280px;
+    height: auto;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    flex: none;
+    border-radius: 8px;
+}
+
+.wali-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.wali-info-item {
+    flex: 1;
+    margin-bottom: 0;
 }
 
 .comments-header {
@@ -5313,4 +5424,65 @@ html[data-color-mode="dark"] #gallery .gallery-albums button[aria-pressed="true"
     #gallery .gallery-filter-toggle {
         transition-duration: 0.01ms;
     }
+}
+
+@keyframes page-content-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+html.page-transition-enter body {
+    animation: page-content-fade-in 220ms ease both;
+}
+
+html.page-transition-out body {
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 360ms ease, transform 360ms ease;
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.page-transition-enter body,
+    html.page-transition-out body {
+        animation: none;
+        opacity: 1;
+        transition: none;
+    }
+
+    .scroll-reveal,
+    .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    #home .memory-intro-copy-letter {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+#home .memory-intro h1,
+#home .memory-section-title,
+#all-students .memory-section-title,
+#all-students .all-students-container > h2[style],
+#wali-kelas .wali-kelas-title,
+#gallery .galeri-title {
+    font-family: 'Caveat', 'Segoe Print', cursive;
 }

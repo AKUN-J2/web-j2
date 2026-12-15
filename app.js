@@ -161,10 +161,144 @@ const pageBySection = {
 function navigateToSection(sectionId) {
     const page = pageBySection[sectionId];
     if (!page) return;
-    window.location.href = page;
+    navigateToPage(page);
 }
 
 window.navigateToSection = navigateToSection;
+
+function prefersReducedMotion() {
+    return window.matchMedia
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function initializeIntroLetterWave() {
+    const copy = document.querySelector('#home .memory-intro-copy');
+    if (!copy || prefersReducedMotion()) return;
+
+    const text = copy.textContent.replace(/\s+/g, ' ').trim();
+    const visualCopy = document.createElement('span');
+    visualCopy.className = 'memory-intro-copy-visual';
+    visualCopy.setAttribute('aria-hidden', 'true');
+
+    const accessibleCopy = document.createElement('span');
+    accessibleCopy.className = 'memory-intro-copy-accessible';
+    accessibleCopy.textContent = text;
+    copy.replaceChildren(visualCopy, accessibleCopy);
+
+    const fragment = document.createDocumentFragment();
+
+    let letterIndex = 0;
+    const textParts = text.match(/\S+|\s+/g) || [];
+    textParts.forEach(part => {
+        if (/^\s+$/.test(part)) {
+            fragment.appendChild(document.createTextNode(part));
+            return;
+        }
+
+        const word = document.createElement('span');
+        word.className = 'memory-intro-copy-word';
+        Array.from(part).forEach(character => {
+            const letter = document.createElement('span');
+            letter.className = 'memory-intro-copy-letter';
+            letter.style.setProperty('--letter-delay', `${letterIndex * 4}ms`);
+            letter.textContent = character;
+            word.appendChild(letter);
+            letterIndex += 1;
+        });
+        fragment.appendChild(word);
+    });
+
+    visualCopy.replaceChildren(fragment);
+}
+
+initializeIntroLetterWave();
+
+function navigateToPage(destination) {
+    const url = new URL(destination, window.location.href);
+
+    if (prefersReducedMotion()) {
+        window.location.assign(url.href);
+        return;
+    }
+
+    const root = document.documentElement;
+    root.classList.remove('page-transition-enter');
+    root.classList.add('page-transition-out');
+    window.setTimeout(() => window.location.assign(url.href), 150);
+}
+
+document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+    const destination = new URL(link.href, window.location.href);
+    if (destination.protocol !== window.location.protocol || destination.origin !== window.location.origin) return;
+
+    const currentPageUrl = new URL(window.location.href);
+    if (destination.pathname === currentPageUrl.pathname && destination.search === currentPageUrl.search) return;
+
+    event.preventDefault();
+    if (!document.documentElement.classList.contains('page-transition-out')) {
+        navigateToPage(destination.href);
+    }
+});
+
+window.addEventListener('pageshow', () => {
+    const root = document.documentElement;
+    root.classList.remove('page-transition-out');
+
+    if (prefersReducedMotion()) return;
+
+    root.classList.remove('page-transition-enter');
+    window.requestAnimationFrame(() => root.classList.add('page-transition-enter'));
+});
+
+function initializeScrollReveals() {
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+    const selector = '[data-scroll-reveal]';
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    function observeRevealElement(element) {
+        if (element.classList.contains('scroll-reveal')) return;
+        element.classList.add('scroll-reveal');
+        observer.observe(element);
+    }
+
+    document.querySelectorAll(selector).forEach(observeRevealElement);
+
+    const contentRoot = document.querySelector('main') || document.body;
+    if ('MutationObserver' in window && contentRoot) {
+        const mutationObserver = new MutationObserver(records => {
+            records.forEach(record => {
+                record.removedNodes.forEach(node => {
+                    if (!(node instanceof Element)) return;
+                    if (node.matches(selector)) observer.unobserve(node);
+                    node.querySelectorAll(selector).forEach(element => observer.unobserve(element));
+                });
+
+                record.addedNodes.forEach(node => {
+                    if (!(node instanceof Element)) return;
+                    if (node.matches(selector)) observeRevealElement(node);
+                    node.querySelectorAll(selector).forEach(observeRevealElement);
+                });
+            });
+        });
+        mutationObserver.observe(contentRoot, { childList: true, subtree: true });
+    }
+}
+
+initializeScrollReveals();
 
 const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 const homeLink = document.querySelector('.logo[href="index.html"]');
@@ -192,6 +326,7 @@ function loadAllStudents() {
     studentsData.forEach(student => {
         const card = document.createElement('article');
         card.className = 'student-card';
+        card.setAttribute('data-scroll-reveal', '');
 
         const header = document.createElement('div');
         header.className = 'student-card-header';
@@ -362,6 +497,7 @@ function loadGallery(filterText = '') {
         const galleryItem = document.createElement('button');
         galleryItem.type = 'button';
         galleryItem.className = 'galeri-item';
+        galleryItem.setAttribute('data-scroll-reveal', '');
         galleryItem.setAttribute('aria-label', `Lihat ${item.caption}`);
         galleryItem.onclick = () => openModal(itemNumber - 1);
         galleryItem.innerHTML = `
@@ -386,6 +522,7 @@ function loadGallery(filterText = '') {
             const galleryItem = document.createElement('button');
             galleryItem.type = 'button';
             galleryItem.className = 'galeri-item';
+            galleryItem.setAttribute('data-scroll-reveal', '');
             galleryItem.setAttribute('aria-label', `Lihat ${egg.caption}`);
             galleryItem.onclick = () => openModal(eggIndex);
             galleryItem.innerHTML = `
