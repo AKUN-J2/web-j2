@@ -50,6 +50,11 @@ function setColorMode(mode) {
     document.documentElement.setAttribute('data-color-mode', isDark ? 'dark' : 'light');
     localStorage.setItem('tkj2-color-mode', isDark ? 'dark' : 'light');
 
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+        themeColor.content = isDark ? '#3D3028' : '#F5EFE6';
+    }
+
     if (mobileThemeToggle) {
         mobileThemeToggle.setAttribute('aria-pressed', String(isDark));
         mobileThemeToggle.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
