@@ -711,17 +711,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
-    const easterEggBtn = document.getElementById('easterEggBtn');
-    if (easterEggBtn) {
-        easterEggBtn.addEventListener('click', event => {
-            event.preventDefault();
-            event.stopPropagation();
-            openModal(galleryData.length - 1);
-        });
-        easterEggBtn.addEventListener('mouseenter', () => { easterEggBtn.style.opacity = '0.5'; });
-        easterEggBtn.addEventListener('mouseleave', () => { easterEggBtn.style.opacity = '0.12'; });
-    }
-
     const searchInput = document.getElementById('gallerySearch');
     const clearBtn = document.getElementById('clearSearchBtn');
     if (searchInput) {

@@ -3836,8 +3836,7 @@ a:active {
     outline-offset: 2px;
 }
 
-.gallery-search-row button,
-#easterEggBtn {
+.gallery-search-row button {
     min-height: 38px;
     padding: 7px 12px;
     color: var(--text-primary);
@@ -3855,8 +3854,7 @@ a:active {
     font-size: 0.8rem;
 }
 
-.gallery-search-row button:hover,
-#easterEggBtn:hover {
+.gallery-search-row button:hover {
     color: var(--primary-color);
     border-color: var(--primary-color);
 }
